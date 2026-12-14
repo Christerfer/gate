@@ -57,7 +57,6 @@ jobs:
             exit 1
           fi
           echo "检测域名已配置：${DOMAIN}"
-
       - name: Run pipeline
         env:
           CHECK_WORKER: "https://${{ secrets.DOMAIN }}/check?sstp=vpn:vpn@"
@@ -76,15 +75,12 @@ jobs:
           set -u
           api="https://api.github.com/repos/${GITHUB_REPOSITORY}/pages"
           auth=(-H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json")
-
           status=$(curl -sS -o /tmp/pages.json -w '%{http_code}' "${auth[@]}" "${api}")
           echo "GET ${api} -> ${status}"
-
           if [ "${status}" = "200" ]; then
             echo "GitHub Pages 已启用"
             exit 0
           fi
-
           if [ "${status}" = "404" ]; then
             # 创建站点必须用 POST，且 workflow 构建类型不接受 source 字段
             create=$(curl -sS -o /tmp/pages-create.json -w '%{http_code}' -X POST \
@@ -104,11 +100,9 @@ jobs:
                 ;;
             esac
           fi
-
           echo "::error::查询 Pages 状态失败（HTTP ${status}），请检查仓库 Pages 设置或工作流权限。"
           cat /tmp/pages.json 2>/dev/null || true
           exit 1
-
       - name: Setup Pages
         uses: actions/configure-pages@v6
 
