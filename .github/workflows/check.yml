@@ -12,11 +12,11 @@ on:
       max_nodes:
         description: '最多检测多少个节点（默认 150 保护 CF 免费额度，0 = 全部）'
         required: false
-        default: '150'
+        default: '100'
       concurrency:
         description: '并发数（建议 16–24，过高易触发 Worker 限流）'
         required: false
-        default: '20'
+        default: '16'
       timeout:
         description: '单节点检测超时（秒）'
         required: false
@@ -65,6 +65,7 @@ jobs:
           MAX_CHECK_NODES: ${{ github.event.inputs.max_nodes || '150' }}
           CHECK_RETRIES: '1'
           EDGE_PER_NODE: '3'
+          EDGE_HOSTS: "saas.sin.fan:443,cf.090227.xyz:443,icook.tw:443,openai.com:8443,idc.urkeji.com:443,codexradar.com:443,47bt.com:443,www.galgamex.net:443,bbs.alipansou.com:443,www.libvio.site:443,cf.0sm.com:443,mrmacintosh.com:443,pt.btschool.club:443,www.botafogo.com.br:443,9mod.com:8443,digitalocean.com:8443,www.blibli.com:8443,nodejs.org:8443,www.chess.com:8443,jquery.com:8443,fbi.gov:8443,prizepicks.com:8443,www.spacex.com:8443,registry.yarnpkg.com:8443"
           MIN_SUCCESS_RATIO: '0'
         run: python vpngate.py
 
